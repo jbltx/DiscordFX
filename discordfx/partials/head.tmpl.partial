@@ -10,12 +10,35 @@
     <title>{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}} {{#_appTitle}}| {{_appTitle}} {{/_appTitle}}</title>
     <meta name="viewport" content="width=device-width">
     <meta name="title" content="{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}} {{#_appTitle}}| {{_appTitle}} {{/_appTitle}}">
-    <meta name="generator" content="docfx {{_docfxVersion}}">
+    <meta name="generator" content="docfx">
     {{#_description}}<meta name="description" content="{{_description}}">{{/_description}}
     {{#description}}<meta name="description" content="{{description}}">{{/description}}
     <link rel="shortcut icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}favicon.ico{{/_appFaviconPath}}">
+    <meta property="docfx:colorscheme" content="{{_colorScheme}}">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[property="docfx:colorscheme"]');
+        var setting = meta ? meta.getAttribute('content') : '';
+        var theme = 'dark';
+        if (setting === 'light') {
+          theme = 'light';
+        } else if (setting === 'auto') {
+          root.setAttribute('data-color-scheme', 'auto');
+          var saved = null;
+          try { saved = localStorage.getItem('discordfx-theme'); } catch (e) {}
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        }
+        root.setAttribute('data-theme', theme);
+      })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{_rel}}styles/night-owl.css">
+    <link rel="stylesheet" href="{{_rel}}styles/a11y-light.css">
     <link rel="stylesheet" href="{{_rel}}styles/colors.css">
     <link rel="stylesheet" href="{{_rel}}styles/discord.css">
     <link rel="stylesheet" href="{{_rel}}styles/main.css">
