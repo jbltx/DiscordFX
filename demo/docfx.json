@@ -24,6 +24,7 @@
     "globalMetadata": {
       "_appName": "ACME",
       "_appTitle": "ACME Documentation",
+      "_colorScheme": "auto",
       "_enableSearch": true,
       "_disableAffix": true,
       "_enableNewTab": true,
