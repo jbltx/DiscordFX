@@ -5,23 +5,24 @@ on:
     types:
       - created
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Archive & upload template without demo
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Archive template and license
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          zip -r discordfx-${{ github.event.release.tag_name }}.zip README.md LICENSE discordfx
+          zip -r "discordfx-${TAG}.zip" README.md LICENSE discordfx
       - name: Upload archive
-        id: upload-release-asset 
-        uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }} 
-          asset_path: ./discordfx-${{ github.event.release.tag_name }}.zip
-          asset_name: discordfx-${{ github.event.release.tag_name }}.zip
-          asset_content_type: application/zip
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" "discordfx-${TAG}.zip" --repo "$GITHUB_REPOSITORY"

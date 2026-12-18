@@ -10,6 +10,8 @@
 
 ## Installation 
 
+This template is tested with DocFX 2.82, which needs .NET 10. If you use an older DocFX, stay on [v0.5](https://github.com/jbltx/DiscordFX/releases).
+
 1. Download the source or the zipped file from the [releases page](https://github.com/jbltx/DiscordFX/releases).
 2. In your DocFX project folder, create a new directory named `templates`, if it doesn't already exist.
 3. Copy the `discordfx` folder from this repository into your `templates` folder.
