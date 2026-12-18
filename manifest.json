@@ -1,6 +1,6 @@
 {
-  "homepages": [],
-  "source_base_path": "/github/workspace/demo",
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "/home/runner/work/DiscordFX/DiscordFX/demo",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -9,19 +9,29 @@
         "resource": {
           "relative_path": "index.json"
         }
-      },
-      "is_incremental": false
+      }
     },
     {
       "type": "Conceptual",
       "source_relative_path": "api/index.md",
       "output": {
         ".html": {
-          "relative_path": "api/index.html",
-          "hash": "nt7RUSXYuRo2IIIAnnqnpQ=="
+          "relative_path": "api/index.html"
         }
       },
-      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
       "version": ""
     },
     {
@@ -29,11 +39,9 @@
       "source_relative_path": "articles/content2.md",
       "output": {
         ".html": {
-          "relative_path": "articles/content2.html",
-          "hash": "WK6XcFa/Fn8P9wJ97ofI4A=="
+          "relative_path": "articles/content2.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -41,11 +49,9 @@
       "source_relative_path": "articles/content3.md",
       "output": {
         ".html": {
-          "relative_path": "articles/content3.html",
-          "hash": "es3F+JvbZuO+WnINTnQfRw=="
+          "relative_path": "articles/content3.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -53,11 +59,9 @@
       "source_relative_path": "articles/content4.md",
       "output": {
         ".html": {
-          "relative_path": "articles/content4.html",
-          "hash": "LO0+VRi1ak+JjjgbJm0eFQ=="
+          "relative_path": "articles/content4.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -65,11 +69,9 @@
       "source_relative_path": "articles/content5.md",
       "output": {
         ".html": {
-          "relative_path": "articles/content5.html",
-          "hash": "CkcWaJBDGu+Z9BHUIRFSAw=="
+          "relative_path": "articles/content5.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -77,11 +79,9 @@
       "source_relative_path": "articles/content6.md",
       "output": {
         ".html": {
-          "relative_path": "articles/content6.html",
-          "hash": "9U/plB+FxmrO0empPgkX/A=="
+          "relative_path": "articles/content6.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -89,11 +89,9 @@
       "source_relative_path": "articles/intro.md",
       "output": {
         ".html": {
-          "relative_path": "articles/intro.html",
-          "hash": "gOY8d5owA8L64g3TojKWyg=="
+          "relative_path": "articles/intro.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -101,11 +99,12 @@
       "source_relative_path": "articles/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "articles/toc.html",
-          "hash": "8Ym7dtdsxovY5JFYFVr9Ww=="
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -116,7 +115,6 @@
           "relative_path": "images/discordfx-mobile-screenshots.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -127,7 +125,6 @@
           "relative_path": "images/discordfx-screenshot01.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -138,7 +135,6 @@
           "relative_path": "images/discordfx_screenshot_smartphone01.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -149,7 +145,6 @@
           "relative_path": "images/discordfx_screenshot_smartphone02.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -160,7 +155,6 @@
           "relative_path": "images/discordfx_screenshot_tablet01.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -168,11 +162,9 @@
       "source_relative_path": "index.md",
       "output": {
         ".html": {
-          "relative_path": "index.html",
-          "hash": "CQ3R9T1N4aQtzt0oILpIPA=="
+          "relative_path": "index.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -180,59 +172,15 @@
       "source_relative_path": "toc.yml",
       "output": {
         ".html": {
-          "relative_path": "toc.html",
-          "hash": "4ptn77GGhSOl9v7+jxBuYw=="
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     }
   ],
-  "incremental_info": [
-    {
-      "status": {
-        "can_incremental": false,
-        "details": "Cannot build incrementally because last build info is missing.",
-        "incrementalPhase": "build",
-        "total_file_count": 0,
-        "skipped_file_count": 0,
-        "full_build_reason_code": "NoAvailableBuildCache"
-      },
-      "processors": {
-        "ConceptualDocumentProcessor": {
-          "can_incremental": false,
-          "incrementalPhase": "build",
-          "total_file_count": 8,
-          "skipped_file_count": 0
-        },
-        "ResourceDocumentProcessor": {
-          "can_incremental": false,
-          "details": "Processor ResourceDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
-          "incrementalPhase": "build",
-          "total_file_count": 0,
-          "skipped_file_count": 0
-        },
-        "TocDocumentProcessor": {
-          "can_incremental": false,
-          "details": "Processor TocDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
-          "incrementalPhase": "build",
-          "total_file_count": 0,
-          "skipped_file_count": 0
-        }
-      }
-    },
-    {
-      "status": {
-        "can_incremental": false,
-        "details": "Cannot support incremental post processing, the reason is: should not trace intermediate info.",
-        "incrementalPhase": "postProcessing",
-        "total_file_count": 0,
-        "skipped_file_count": 0
-      },
-      "processors": {}
-    }
-  ],
-  "version_info": {},
   "groups": [
     {
       "xrefmap": "xrefmap.yml"

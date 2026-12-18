@@ -1,29 +1,52 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
   
-  
+
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Petstore API | ACME Documentation </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Petstore API | ACME Documentation ">
-    <meta name="generator" content="docfx 2.56.7.0">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Petstore API | ACME Documentation </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Petstore API | ACME Documentation ">
+      <meta name="generator" content="docfx">
     
-    <link rel="shortcut icon" href="../favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/styles/night-owl.min.css">
-    <link rel="stylesheet" href="../styles/colors.css">
-    <link rel="stylesheet" href="../styles/discord.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="../toc.html">
+    
+      <link rel="shortcut icon" href="../favicon.ico">
+      <meta property="docfx:colorscheme" content="auto">
+      <script>
+        (function () {
+          var root = document.documentElement;
+          var meta = document.querySelector('meta[property="docfx:colorscheme"]');
+          var setting = meta ? meta.getAttribute('content') : '';
+          var theme = 'dark';
+          if (setting === 'light') {
+            theme = 'light';
+          } else if (setting === 'auto') {
+            root.setAttribute('data-color-scheme', 'auto');
+            var saved = null;
+            try { saved = localStorage.getItem('discordfx-theme'); } catch (e) {}
+            if (saved === 'light' || saved === 'dark') {
+              theme = saved;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+              theme = 'light';
+            }
+          }
+          root.setAttribute('data-theme', theme);
+        })();
+      </script>
+      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="../styles/night-owl.css">
+      <link rel="stylesheet" href="../styles/a11y-light.css">
+      <link rel="stylesheet" href="../styles/colors.css">
+      <link rel="stylesheet" href="../styles/discord.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
     <meta property="docfx:newtab" content="true">
   </head>
-
   <body>
         <div class="top-navbar">
 
@@ -31,11 +54,16 @@
                 <svg name="Hamburger" style="vertical-align: middle;" width="24" height="24" viewbox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M20 6H4V9H20V6ZM4 10.999H20V13.999H4V10.999ZM4 15.999H20V18.999H4V15.999Z"></path></svg>
             </a>
 
-            
+
             <a class="brand" href="../index.html">
               <img src="../logo.svg" alt="ACME" class="logomark">
               <span class="brand-title">ACME</span>
             </a>
+            <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+                <svg class="icon-moon" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224z"></path></svg>
+                <svg class="icon-sun" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414zm1.414-13.85 2.121 1.415-2.121 2.121-1.414-1.414zM3.515 19.071l2.121-2.121 1.414 1.414-2.121 2.121zM20 11h3v2h-3zM1 11h3v2H1z"></path></svg>
+            </button>
+
         </div>
 
         <div class="body-content">
@@ -46,14 +74,18 @@
 
                 <div class="sidebar">
                     
-                    
+
                     <div>
-                      <div class="mobile-hide">
-                        
+                      <div class="mobile-hide sidebar-header">
+
                         <a class="brand" href="../index.html">
                           <img src="../logo.svg" alt="ACME" class="logomark">
                           <span class="brand-title">ACME</span>
-                        </a>  </div>
+                        </a>                        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+                          <svg class="icon-moon" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224z"></path></svg>
+                          <svg class="icon-sun" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414zm1.414-13.85 2.121 1.415-2.121 2.121-1.414-1.414zM3.515 19.071l2.121-2.121 1.414 1.414-2.121 2.121zM20 11h3v2h-3zM1 11h3v2H1z"></path></svg>
+                        </button>
+                      </div>
 
                           <div class="sidesearch">
                               <form id="search" role="search" class="search">
@@ -61,37 +93,41 @@
                                   <input type="text" id="search-query" placeholder="Search" autocomplete="off">
                               </form>
                           </div>
-                    
+
                       <div id="navbar">
                       </div>
-                    
+
                     </div>
 
 
                     <div class="sidebar-item-separator"></div>
 
 
+                        <div id="sidetoggle">
+                          <div id="sidetoc"></div>
+                        </div>
+
                 </div>
 
                 <div class="footer">
-                  ACME Inc.<br>Generated by <b>DocFX</b>
-                  
+  ACME Inc.<br>Generated by <b>DocFX</b>
+  
                 </div>
             </nav>
 
             <main class="main-panel">
 
-                    
+
                     <div id="search-results" class="main-panel-content" style="display: none;">
                       <h1 class="search-list">Search Results for <span></span></h1>
                       <div class="sr-items">
                         <p><svg class="index-loading" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></p>
                       </div>
-                      <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+                      <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
                     </div>
                 <div role="main" class="main-panel-content hide-when-search">
 
-                        
+
                         <div class="subnav navbar navbar-default">
                           <div class="container hide-when-search" id="breadcrumb">
                             <ul class="breadcrumb">
@@ -677,22 +713,17 @@ Multiple status values can be provided with comma separated strings</p>
 </table>
 <h2 id="additional-resources">Additional Resources</h2>
 <p><a href="http://swagger.io" title="External Documentation">Find out more about Swagger</a></p>
+
 </article>
               
                 </div>
             </main>
         </div>
 
-        
-<script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/highlight.min.js"></script>
-<script type="text/javascript" src="../styles/jquery.twbsPagination.js"></script>
-<script type="text/javascript" src="../styles/url.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/anchor-js/anchor.min.js"></script>
-<script type="text/javascript" src="../styles/docfx.js"></script>
-<script type="text/javascript" src="../styles/main.js"></script>
+
+        <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+        <script type="text/javascript" src="../styles/docfx.js"></script>
+        <script type="text/javascript" src="../styles/main.js"></script>
 
     </body>
 

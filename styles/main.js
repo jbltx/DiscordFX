@@ -19,11 +19,25 @@ function toggleMenu() {
     }
 }
 
+function toggleTheme() {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('discordfx-theme', next); } catch (e) {}
+}
+
+// With _colorScheme "auto" and no saved choice, follow OS preference changes live.
 (function () {
-    anchors.options = {
-      placement: 'right',
-      visible: 'hover'
+    var root = document.documentElement;
+    if (root.getAttribute('data-color-scheme') !== 'auto' || !window.matchMedia) return;
+    var query = window.matchMedia('(prefers-color-scheme: light)');
+    var onChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('discordfx-theme'); } catch (err) {}
+        if (saved !== 'light' && saved !== 'dark') {
+            root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+        }
     };
-    anchors.removeAll();
-    anchors.add('article h2:not(.no-anchor), article h3:not(.no-anchor), article h4:not(.no-anchor)');
+    if (query.addEventListener) query.addEventListener('change', onChange);
+    else if (query.addListener) query.addListener(onChange);
 })();
