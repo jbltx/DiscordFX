@@ -58,6 +58,11 @@ ul > li, ol > li {
     display: list-item;
 }
 
+article li > ul
+{
+    display: block;
+}
+
 h1,h2,h3,h4,h5 
 {
     color: var(--link-active-color);
@@ -137,7 +142,7 @@ input[type="text"] {
     height: 36px;
     font-size: 15px;
     background: none;
-    border: 1px solid var(--topbar-bg-color);
+    border: 1px solid var(--input-border-color);
     border-radius: 4px;
     color: var(--sidebar-item-color);
 }
@@ -280,6 +285,7 @@ ul.level1 > li > a.sidebar-item
 #toc ul.level1 > li > a.sidebar-item.active
 {
     background-color: var(--link-active-bg-color);
+    color: var(--sidebar-active-color);
 }
 
 .sidebar-item-separator
@@ -378,7 +384,7 @@ span.sidebar-item
     padding: 20px;
     margin: 0 20px 20px 20px;
     border-radius: 8px;
-    color: var(--link-active-color);
+    color: var(--footer-color);
 }
 
 .footer > h4 
@@ -396,7 +402,7 @@ span.sidebar-item
     bottom: 0;
     left: 0;
     right: 0;
-    background-color: var(--footer-bg-color);
+    background-color: var(--blackout-bg-color);
 }
 
 @keyframes showThat {
@@ -610,7 +616,8 @@ code
     border-radius: 4px;
 }
 
-.hljs 
+.hljs,
+:root[data-theme] .hljs
 {
     background: transparent;
 }
@@ -668,8 +675,9 @@ ul.level1 > li > .expand-stub
     height: 10px;
     top: 5px;
     left: 5px;
-    background-repeat: no-repeat;
-    background: url(down-arrow.svg);
+    background-color: var(--expand-arrow-color);
+    -webkit-mask: url(down-arrow.svg) no-repeat;
+    mask: url(down-arrow.svg) no-repeat;
 }
 
 .toc .nav > li.active > .expand-stub::before, .toc .nav > li.in > .expand-stub::before, .toc .nav > li.in.active > .expand-stub::before, .toc .nav > li.filtered > .expand-stub::before
@@ -782,7 +790,7 @@ li.page-item > a.page-link {
 }
 
 li.page-item.active > a.page-link {
-    color: var(--link-active-color);
+    color: var(--sidebar-active-color);
 }
 
 li.page-item.disabled > a.page-link {
@@ -798,4 +806,142 @@ li.page-item > a.page-link:hover {
 li.page-item.disabled > a.page-link:hover {
     color: var(--sidebar-item-2nd-color);
     text-decoration: none;
+}
+
+/* Search results */
+
+#search-results .sr-item
+{
+    margin-bottom: 1.5em;
+}
+
+#search-results .sr-item .item-title
+{
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+#search-results .sr-item .item-href
+{
+    font-size: .85em;
+    color: var(--muted-text-color);
+    word-break: break-all;
+}
+
+#search-results .sr-item .item-brief
+{
+    margin-top: .25em;
+}
+
+mark
+{
+    background-color: var(--mark-bg-color);
+    color: var(--mark-color);
+    border-radius: 2px;
+}
+
+/* Theme toggle, only shown when _colorScheme is "auto" */
+
+@media (min-width: 1024px)
+{
+    .sidebar-header
+    {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.theme-toggle
+{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--theme-toggle-color);
+    cursor: pointer;
+}
+
+:root[data-color-scheme="auto"] .theme-toggle
+{
+    display: inline-flex;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible
+{
+    color: var(--link-active-color);
+}
+
+.top-navbar .theme-toggle
+{
+    margin-left: auto;
+}
+
+.theme-toggle .icon-sun
+{
+    display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun
+{
+    display: block;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon
+{
+    display: none;
+}
+
+/* Pagination markup emitted by newer DocFX versions (li without page-item/page-link) */
+
+.pagination
+{
+    list-style: none;
+    padding: 0;
+    gap: 4px;
+}
+
+.pagination > li:not(.page-item)
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 4px;
+}
+
+.pagination > li:not(.page-item) > a
+{
+    color: var(--sidebar-item-color);
+}
+
+.pagination > li:not(.page-item) > a:hover
+{
+    color: var(--link-active-color);
+    text-decoration: none;
+}
+
+.pagination > li.active:not(.page-item)
+{
+    background-color: var(--link-active-bg-color);
+}
+
+.pagination > li.active:not(.page-item) > a
+{
+    color: var(--sidebar-active-color);
+}
+
+.pagination > li.disabled:not(.page-item) > a,
+.pagination > li.disabled:not(.page-item) > a:hover
+{
+    color: var(--sidebar-item-2nd-color);
+    cursor: not-allowed;
 }
