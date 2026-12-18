@@ -34,6 +34,28 @@ They are defined in the `styles/colors.css` file.
 
 To change it, just override the value in your own `styles/main.css` file for example.
 
+#### **Light mode**
+
+Set `_colorScheme` in the `globalMetadata` of your `docfx.json`:
+
+- `dark` (or not set): dark theme only. This is the default.
+- `light`: light theme only.
+- `auto`: follows the visitor's system setting and shows a button to switch. The visitor's choice is saved in the browser.
+
+```json
+"globalMetadata": {
+  "_colorScheme": "auto"
+}
+```
+
+Light colors are defined under `:root[data-theme="light"]` in `styles/colors.css`. Override them the same way in your `styles/main.css`:
+
+```css
+:root[data-theme="light"] {
+  --link-color: #0050b3;
+}
+```
+
 ## Todos
 
 - [ ] Add documentation versioning
