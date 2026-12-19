@@ -1,0 +1,111 @@
+/*
+  Code highlighting for highlight.js, driven by the --dfx-syntax-* tokens
+  in colors.css so the dark and light color schemes share one stylesheet.
+*/
+
+.hljs
+{
+    background: transparent;
+    color: var(--dfx-syntax-text);
+}
+
+.hljs-comment,
+.hljs-quote
+{
+    color: var(--dfx-syntax-comment);
+}
+
+.hljs-keyword,
+.hljs-literal,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name,
+.hljs-doctag
+{
+    color: var(--dfx-syntax-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-char.escape_
+{
+    color: var(--dfx-syntax-string);
+}
+
+.hljs-number
+{
+    color: var(--dfx-syntax-number);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-selector-id
+{
+    color: var(--dfx-syntax-function);
+}
+
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-selector-class
+{
+    color: var(--dfx-syntax-type);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-property,
+.hljs-params,
+.hljs-selector-attr,
+.hljs-selector-pseudo
+{
+    color: var(--dfx-syntax-variable);
+}
+
+.hljs-meta,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag
+{
+    color: var(--dfx-syntax-meta);
+}
+
+.hljs-subst,
+.hljs-operator,
+.hljs-punctuation
+{
+    color: var(--dfx-syntax-text);
+}
+
+.hljs-addition
+{
+    color: var(--dfx-syntax-added);
+}
+
+.hljs-deletion
+{
+    color: var(--dfx-syntax-removed);
+}
+
+.hljs-emphasis
+{
+    font-style: italic;
+}
+
+.hljs-strong
+{
+    font-weight: 600;
+}
+
+/* Lines marked with the highlight-lines attribute */
+.line-highlight
+{
+    display: inline-block;
+    width: 100%;
+    background-color: var(--dfx-syntax-line-highlight);
+}

@@ -1,92 +1,84 @@
-/* Color schemes */
-:root 
-{
-    /* General */
-    --main-bg-color: #36393f;
-    --footer-bg-color: rgba(0,0,0,.4);
-    --table-strip-bg-color: #121315;
-    --table-header-bg-color: #202225;
-    --table-header-color: hsla(0,0%,100%,.8);
-    --table-header-border-color: #040405;
+/*
+  DiscordFX color tokens.
 
-    /* Text */
-    --text-color: #dcddde;
-    --link-color: #00b0f4;
-    --link-hover-color: #4bd5ff;
-    --link-active-color: #fff;
-    --link-active-bg-color: #5468ff;
-    --h3-color: #ffffff85;
-    --h4-color: #ffffffeb;
-    --h5-color: #ffffffd1;
-    
-    /* Topbar */
-    --topbar-bg-color: #18191c;
-    
-    /* Button */
-    --button-color: #747f8d;
+  Override any --dfx-* token in your own styles/main.css.
+  Variable names from DiscordFX 0.6 and older (--main-bg-color, --text-color...)
+  still work: each token below reads the old name first when a site has set it.
+*/
 
-    /* Sidebar */
-    --separator-color: #4f545c;
-    --sidebar-bg-color: #2f3136;
-    --sidebar-item-color: #b9bbbe;
-    --sidebar-item-2nd-color: hsla(0,0%,100%,.35);
-    --sidebar-item-3rd-color: hsla(0,0%,100%,.25);
-
-    /* Scrollbar */
-    --scrollbar-bg-color: transparent;
-    --scrollbar-thumb-bg-color: rgba(0,0,0,.4);
-    --scrollbar-thumb-border-color: transparent;
-
-    /* Alerts and Blocks */
-    --alert-info-border-color: rgba(114,137,218,.5);
-    --alert-info-bg-color: rgba(114,137,218,.1);
-
-    --alert-warning-border-color: rgba(250,166,26,.5);
-    --alert-warning-bg-color: rgba(250,166,26,.1);
-
-    --alert-danger-border-color: rgba(240,71,71,.5);
-    --alert-danger-bg-color: rgba(240,71,71,.1);
-
-    --alert-tip-border-color: rgba(255,255,255,.5);
-    --alert-tip-bg-color: rgba(255,255,255,.1);
-
-    --blockquote-border-color: rgba(255,255,255,.5);
-    --blockquote-bg-color: rgba(255,255,255,.1);
-
-    --breadcrumb-bg-color: #2f3136;
-
-    /* Code Higlighting */
-    --code-bg-color: #18191c;
-    --code-color: #8790A3;
-    --code-keyword-color: #569cd6;
-    --code-comment-color: #57a64a;
-    --code-macro-color: #beb7ff;
-    --code-string-color: #d69d85;
-    --code-string-escape-color: #ffd68f;
-    --code-field-color: #c8c8c8;
-    --code-function-color: #dcdcaa;
-    --code-control-color: #d8a0df;
-    --code-class-color: #4ec9b0;
-    --code-number-color: #b5cea8;
-    --code-params-color: #9a9a9a;
-    --code-breakpoint-color: #8c2f2f;
-
-    /* Theme-dependent extras */
-    --footer-color: #fff;
-    --blackout-bg-color: rgba(0,0,0,.4);
-    --input-border-color: #18191c;
-    --expand-arrow-color: #fff;
-    --sidebar-active-color: #fff;
-    --muted-text-color: hsla(0,0%,100%,.5);
-    --mark-bg-color: rgba(250,166,26,.35);
-    --mark-color: #fff;
-    --theme-toggle-color: #b9bbbe;
-}
-
-/* Native controls follow the dark theme when the visitor can switch themes */
-:root[data-color-scheme="auto"][data-theme="dark"]
+/* Dark color scheme (default) */
+:root
 {
     color-scheme: dark;
+
+    /* Surfaces */
+    --dfx-bg: var(--main-bg-color, #202024);
+    --dfx-header-bg: var(--topbar-bg-color, #27272b);
+    --dfx-sidebar-bg: var(--sidebar-bg-color, transparent);
+    --dfx-field-bg: #2a2a2e;
+    --dfx-surface-hover: rgb(255 255 255 / .05);
+    --dfx-glow: rgb(121 141 249 / .1);
+    --dfx-overlay: var(--blackout-bg-color, rgb(0 0 0 / .5));
+
+    /* Text */
+    --dfx-text: var(--text-color, #a1a1a5);
+    --dfx-text-strong: var(--link-active-color, #e1e1e5);
+    --dfx-text-muted: var(--muted-text-color, #8e8f94);
+    --dfx-accent: var(--link-active-bg-color, #798df9);
+    --dfx-link: var(--link-color, var(--dfx-text-strong));
+    --dfx-link-underline: var(--link-color, var(--dfx-accent));
+    --dfx-link-hover: var(--link-hover-color, var(--dfx-text-strong));
+
+    /* Lines */
+    --dfx-border: var(--separator-color, #36373e);
+    --dfx-border-subtle: rgb(255 255 255 / .07);
+    --dfx-field-border: var(--input-border-color, rgb(82 83 87 / .5));
+    --dfx-quote-border: var(--blockquote-border-color, #36373e);
+    --dfx-quote-bg: var(--blockquote-bg-color, transparent);
+
+    /* Code */
+    --dfx-code-bg: var(--code-bg-color, #0b0c0e);
+    --dfx-code-border: rgb(255 255 255 / .1);
+    --dfx-code-inline-bg: rgb(255 255 255 / .06);
+
+    --dfx-syntax-text: #d4d4d4;
+    --dfx-syntax-comment: #6a9955;
+    --dfx-syntax-keyword: #569cd6;
+    --dfx-syntax-string: #ce9178;
+    --dfx-syntax-number: #b5cea8;
+    --dfx-syntax-function: #dcdcaa;
+    --dfx-syntax-type: #4ec9b0;
+    --dfx-syntax-variable: #9cdcfe;
+    --dfx-syntax-meta: #c586c0;
+    --dfx-syntax-added: #b5cea8;
+    --dfx-syntax-removed: #f48771;
+    --dfx-syntax-line-highlight: rgb(121 141 249 / .15);
+
+    /* Callouts: border, tint, text */
+    --dfx-note-border: var(--alert-info-border-color, #1c398e);
+    --dfx-note-bg: var(--alert-info-bg-color, rgb(21 93 252 / .2));
+    --dfx-note-text: #8ec5ff;
+
+    --dfx-tip-border: var(--alert-tip-border-color, #0d542b);
+    --dfx-tip-bg: var(--alert-tip-bg-color, rgb(0 166 62 / .2));
+    --dfx-tip-text: #7bf1a8;
+
+    --dfx-important-border: var(--alert-danger-border-color, #404040);
+    --dfx-important-bg: var(--alert-danger-bg-color, rgb(255 255 255 / .1));
+    --dfx-important-text: #d4d4d4;
+
+    --dfx-warning-border: var(--alert-warning-border-color, #733e0a);
+    --dfx-warning-bg: var(--alert-warning-bg-color, rgb(208 135 0 / .2));
+    --dfx-warning-text: #ffdf20;
+
+    --dfx-caution-border: var(--alert-danger-border-color, #82181a);
+    --dfx-caution-bg: var(--alert-danger-bg-color, rgb(231 0 11 / .2));
+    --dfx-caution-text: #ffa2a2;
+
+    /* Search highlight and scrollbars */
+    --dfx-mark-bg: var(--mark-bg-color, rgb(250 166 26 / .35));
+    --dfx-mark-text: var(--mark-color, #ffffff);
+    --dfx-scrollbar-thumb: var(--scrollbar-thumb-bg-color, rgb(255 255 255 / .15));
 }
 
 /* Light color scheme, used when _colorScheme is "light", or "auto" and the visitor prefers light */
@@ -94,84 +86,72 @@
 {
     color-scheme: light;
 
-    /* General */
-    --main-bg-color: #ffffff;
-    --footer-bg-color: #e3e5e8;
-    --table-strip-bg-color: #ebedef;
-    --table-header-bg-color: #e3e5e8;
-    --table-header-color: #4f5660;
-    --table-header-border-color: #d4d7dc;
+    /* Surfaces */
+    --dfx-bg: var(--main-bg-color, #ffffff);
+    --dfx-header-bg: var(--topbar-bg-color, #f8f8f9);
+    --dfx-sidebar-bg: var(--sidebar-bg-color, transparent);
+    --dfx-field-bg: #ffffff;
+    --dfx-surface-hover: rgb(12 13 17 / .04);
+    --dfx-glow: transparent;
+    --dfx-overlay: var(--blackout-bg-color, rgb(0 0 0 / .3));
 
     /* Text */
-    --text-color: #2e3338;
-    --link-color: #0060d1;
-    --link-hover-color: #00449a;
-    --link-active-color: #060607;
-    --link-active-bg-color: #5865f2;
-    --h3-color: #4f5660;
-    --h4-color: #2e3338;
-    --h5-color: #4f5660;
+    --dfx-text: var(--text-color, #414145);
+    --dfx-text-strong: var(--link-active-color, #19191e);
+    --dfx-text-muted: var(--muted-text-color, #727377);
+    --dfx-accent: var(--link-active-bg-color, #5865f2);
+    --dfx-link: var(--link-color, var(--dfx-text-strong));
+    --dfx-link-underline: var(--link-color, var(--dfx-accent));
+    --dfx-link-hover: var(--link-hover-color, var(--dfx-text-strong));
 
-    /* Topbar */
-    --topbar-bg-color: #e3e5e8;
+    /* Lines */
+    --dfx-border: var(--separator-color, #e1e1e5);
+    --dfx-border-subtle: rgb(12 13 17 / .08);
+    --dfx-field-border: var(--input-border-color, rgb(161 161 165 / .45));
+    --dfx-quote-border: var(--blockquote-border-color, #e1e1e5);
+    --dfx-quote-bg: var(--blockquote-bg-color, transparent);
 
-    /* Button */
-    --button-color: #4f5660;
+    /* Code */
+    --dfx-code-bg: var(--code-bg-color, #ffffff);
+    --dfx-code-border: rgb(12 13 17 / .1);
+    --dfx-code-inline-bg: rgb(12 13 17 / .05);
 
-    /* Sidebar */
-    --separator-color: #d4d7dc;
-    --sidebar-bg-color: #f2f3f5;
-    --sidebar-item-color: #4f5660;
-    --sidebar-item-2nd-color: #5c636d;
-    --sidebar-item-3rd-color: #646b75;
+    --dfx-syntax-text: #1f2328;
+    --dfx-syntax-comment: #6e7781;
+    --dfx-syntax-keyword: #cf222e;
+    --dfx-syntax-string: #0a3069;
+    --dfx-syntax-number: #0550ae;
+    --dfx-syntax-function: #8250df;
+    --dfx-syntax-type: #953800;
+    --dfx-syntax-variable: #0550ae;
+    --dfx-syntax-meta: #116329;
+    --dfx-syntax-added: #116329;
+    --dfx-syntax-removed: #82071e;
+    --dfx-syntax-line-highlight: rgb(88 101 242 / .12);
 
-    /* Scrollbar */
-    --scrollbar-bg-color: transparent;
-    --scrollbar-thumb-bg-color: rgba(0,0,0,.2);
-    --scrollbar-thumb-border-color: transparent;
+    /* Callouts: border, tint, text */
+    --dfx-note-border: var(--alert-info-border-color, #bedbff);
+    --dfx-note-bg: var(--alert-info-bg-color, #eff6ff);
+    --dfx-note-text: #193cb8;
 
-    /* Alerts and Blocks */
-    --alert-info-border-color: rgba(88,101,242,.6);
-    --alert-info-bg-color: rgba(88,101,242,.08);
+    --dfx-tip-border: var(--alert-tip-border-color, #b9f8cf);
+    --dfx-tip-bg: var(--alert-tip-bg-color, #f0fdf4);
+    --dfx-tip-text: #016630;
 
-    --alert-warning-border-color: rgba(214,134,0,.7);
-    --alert-warning-bg-color: rgba(250,166,26,.1);
+    --dfx-important-border: var(--alert-danger-border-color, #e5e5e5);
+    --dfx-important-bg: var(--alert-danger-bg-color, #fafafa);
+    --dfx-important-text: #262626;
 
-    --alert-danger-border-color: rgba(218,55,60,.6);
-    --alert-danger-bg-color: rgba(218,55,60,.08);
+    --dfx-warning-border: var(--alert-warning-border-color, #fff085);
+    --dfx-warning-bg: var(--alert-warning-bg-color, #fefce8);
+    --dfx-warning-text: #894b00;
 
-    --alert-tip-border-color: rgba(79,86,96,.5);
-    --alert-tip-bg-color: rgba(79,86,96,.06);
+    --dfx-caution-border: var(--alert-danger-border-color, #ffc9c9);
+    --dfx-caution-bg: var(--alert-danger-bg-color, #fef2f2);
+    --dfx-caution-text: #9f0712;
 
-    --blockquote-border-color: rgba(79,86,96,.5);
-    --blockquote-bg-color: rgba(79,86,96,.06);
-
-    --breadcrumb-bg-color: #f2f3f5;
-
-    /* Code Higlighting */
-    --code-bg-color: #f2f3f5;
-    --code-color: #4f5660;
-    --code-keyword-color: #0000ff;
-    --code-comment-color: #008000;
-    --code-macro-color: #6f42c1;
-    --code-string-color: #a31515;
-    --code-string-escape-color: #795e26;
-    --code-field-color: #2e3338;
-    --code-function-color: #795e26;
-    --code-control-color: #af00db;
-    --code-class-color: #267f99;
-    --code-number-color: #098658;
-    --code-params-color: #5c636d;
-    --code-breakpoint-color: #f7d2d2;
-
-    /* Theme-dependent extras */
-    --footer-color: #2e3338;
-    --blackout-bg-color: rgba(0,0,0,.3);
-    --input-border-color: #b5bac1;
-    --expand-arrow-color: #4f5660;
-    --sidebar-active-color: #fff;
-    --muted-text-color: #5c636d;
-    --mark-bg-color: #fde68a;
-    --mark-color: #060607;
-    --theme-toggle-color: #4f5660;
+    /* Search highlight and scrollbars */
+    --dfx-mark-bg: var(--mark-bg-color, #fde68a);
+    --dfx-mark-text: var(--mark-color, #19191e);
+    --dfx-scrollbar-thumb: var(--scrollbar-thumb-bg-color, rgb(0 0 0 / .2));
 }
