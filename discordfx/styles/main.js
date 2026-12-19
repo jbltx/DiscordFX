@@ -3,10 +3,15 @@
 // Opens or closes the navigation drawer shown on small screens.
 function toggleMenu(open) {
     var root = document.documentElement;
-    var next = typeof open === 'boolean' ? open : !root.classList.contains('menu-open');
+    var isOpen = root.classList.contains('menu-open');
+    var next = typeof open === 'boolean' ? open : !isOpen;
+    if (next === isOpen) return;
     root.classList.toggle('menu-open', next);
     var button = document.getElementById('menu-toggle');
     if (button) button.setAttribute('aria-expanded', String(next));
+    // The drawer covers the header, so focus follows it in and back out.
+    var target = next ? document.querySelector('.drawer-close') : button;
+    if (target) target.focus();
 }
 
 document.addEventListener('keydown', function (e) {
