@@ -587,6 +587,20 @@ h1, h2, h3, h4, h5, h6
     text-decoration: underline;
 }
 
+/* Pages without a toc, such as the home page: no sidebar, footer under the content */
+
+.no-toc .burger-icon
+{
+    display: none;
+}
+
+.main-panel > .footer
+{
+    max-width: calc(var(--dfx-content-width) + var(--dfx-rail-width) + 3rem);
+    margin: 4rem auto 0;
+    padding: 1.5rem 0 0;
+}
+
 /* Breadcrumb */
 
 #breadcrumb:empty
