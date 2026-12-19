@@ -146,7 +146,8 @@ h1, h2, h3, h4, h5, h6
     min-width: 0;
 }
 
-.burger-icon
+.burger-icon,
+.drawer-close
 {
     display: none;
     flex: none;
@@ -162,7 +163,8 @@ h1, h2, h3, h4, h5, h6
     cursor: pointer;
 }
 
-.burger-icon:hover
+.burger-icon:hover,
+.drawer-close:hover
 {
     color: var(--dfx-text-strong);
     background-color: var(--dfx-surface-hover);
@@ -1249,16 +1251,33 @@ mark
     cursor: not-allowed;
 }
 
-/* Small screens: the sidebar becomes a drawer */
+/* Small screens: the sidebar becomes a drawer that covers the header */
+
+.drawer-header
+{
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--dfx-header-bar-height);
+    padding: 0 1rem 0 2rem;
+    border-bottom: 1px solid var(--dfx-border-subtle);
+}
+
+.drawer-header .brand-title
+{
+    display: inline;
+}
 
 .blackout
 {
     position: fixed;
-    top: var(--dfx-header-height);
+    top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 20;
+    z-index: 35;
     visibility: hidden;
     background-color: var(--dfx-overlay);
     opacity: 0;
@@ -1277,9 +1296,15 @@ mark
         display: none;
     }
 
-    .burger-icon
+    .burger-icon,
+    .drawer-close
     {
         display: inline-flex;
+    }
+
+    .drawer-header
+    {
+        display: flex;
     }
 
     .header-start,
@@ -1296,10 +1321,10 @@ mark
     #sidebar
     {
         position: fixed;
-        top: var(--dfx-header-height);
+        top: 0;
         bottom: 0;
         left: 0;
-        z-index: 25;
+        z-index: 40;
         width: min(var(--dfx-sidebar-width), 85vw);
         height: auto;
         visibility: hidden;
