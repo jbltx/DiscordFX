@@ -1,6 +1,6 @@
 # DiscordFX
 
-[DocFX](https://dotnet.github.io/docfx/index.html) template to create documentation similar to [Discord](https://discord.com/developers/docs/intro)
+[DocFX](https://dotnet.github.io/docfx/index.html) template to create documentation similar to [Discord](https://docs.discord.com/developers/intro)
 
 ![DiscordFX - Desktop Screenshot](./images/discordfx-screenshot01.png)
 
