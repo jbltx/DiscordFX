@@ -10,7 +10,7 @@
 
   {{>partials/head}}
   {{^redirect_url}}
-  <body>
+  <body{{#_disableToc}} class="no-toc"{{/_disableToc}}>
 
         {{>partials/navbar}}
 
@@ -18,15 +18,15 @@
 
         <div class="body-content">
 
+            {{^_disableToc}}
             <nav id="sidebar" aria-label="Table of contents">
 
-                {{^_disableToc}}
-                    {{>partials/toc}}
-                {{/_disableToc}}
+                {{>partials/toc}}
 
                 {{>partials/footer}}
 
             </nav>
+            {{/_disableToc}}
 
             <main class="main-panel">
 
@@ -58,6 +58,10 @@
                     {{/_disableAffix}}
 
                 </div>
+
+                {{#_disableToc}}
+                    {{>partials/footer}}
+                {{/_disableToc}}
 
             </main>
         </div>
