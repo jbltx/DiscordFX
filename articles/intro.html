@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
-  
+
 
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
       <title>Fallere antiquam thyrso visceribus | ACME Documentation </title>
-      <meta name="viewport" content="width=device-width">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="title" content="Fallere antiquam thyrso visceribus | ACME Documentation ">
       <meta name="generator" content="docfx">
     
@@ -35,9 +35,10 @@
           root.setAttribute('data-theme', theme);
         })();
       </script>
-      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../styles/night-owl.css">
-      <link rel="stylesheet" href="../styles/a11y-light.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="../styles/highlight.css">
       <link rel="stylesheet" href="../styles/colors.css">
       <link rel="stylesheet" href="../styles/discord.css">
       <link rel="stylesheet" href="../styles/main.css">
@@ -48,65 +49,62 @@
     <meta property="docfx:newtab" content="true">
   </head>
   <body>
-        <div class="top-navbar">
-
-            <a class="burger-icon" onclick="toggleMenu()">
-                <svg name="Hamburger" style="vertical-align: middle;" width="24" height="24" viewbox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M20 6H4V9H20V6ZM4 10.999H20V13.999H4V10.999ZM4 15.999H20V18.999H4V15.999Z"></path></svg>
-            </a>
 
 
-            <a class="brand" href="../index.html">
-              <img src="../logo.svg" alt="ACME" class="logomark">
-              <span class="brand-title">ACME</span>
-            </a>
-            <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+        <header class="site-header">
+
+          <div class="header-bar">
+
+            <div class="header-start">
+              <button type="button" class="burger-icon" id="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+                <svg width="24" height="24" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              </button>
+
+              <a class="brand" href="../index.html">
+                <img src="../logo.svg" alt="ACME" class="logomark">
+                <span class="brand-title">ACME</span>
+              </a>            </div>
+
+            <div class="header-search">
+              <form id="search" role="search" class="search">
+                <svg width="20" height="20" class="search-icon" viewbox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M14.386 14.386l4.0877 4.0877-4.0877-4.0877c-2.9418 2.9419-7.7115 2.9419-10.6533 0-2.9419-2.9418-2.9419-7.7115 0-10.6533 2.9418-2.9419 7.7115-2.9419 10.6533 0 2.9419 2.9418 2.9419 7.7115 0 10.6533z" stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <input type="text" id="search-query" placeholder="Search" aria-label="Search" autocomplete="off">
+              </form>
+            </div>
+
+            <div class="header-end">
+              <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
                 <svg class="icon-moon" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224z"></path></svg>
                 <svg class="icon-sun" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414zm1.414-13.85 2.121 1.415-2.121 2.121-1.414-1.414zM3.515 19.071l2.121-2.121 1.414 1.414-2.121 2.121zM20 11h3v2h-3zM1 11h3v2H1z"></path></svg>
-            </button>
+              </button>
+            </div>
 
-        </div>
+          </div>
+
+          <nav id="navbar" class="header-tabs" aria-label="Sections">
+          </nav>
+
+        </header>
+
+        <div id="blackout" class="blackout" onclick="toggleMenu()"></div>
 
         <div class="body-content">
 
-            <div id="blackout" class="blackout" onclick="toggleMenu()"></div>
+            <nav id="sidebar" aria-label="Table of contents">
 
-            <nav id="sidebar" role="navigation">
+                <div class="drawer-header">
 
-                <div class="sidebar">
-                    
-
-                    <div>
-                      <div class="mobile-hide sidebar-header">
-
-                        <a class="brand" href="../index.html">
-                          <img src="../logo.svg" alt="ACME" class="logomark">
-                          <span class="brand-title">ACME</span>
-                        </a>                        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
-                          <svg class="icon-moon" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224z"></path></svg>
-                          <svg class="icon-sun" width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414zm1.414-13.85 2.121 1.415-2.121 2.121-1.414-1.414zM3.515 19.071l2.121-2.121 1.414 1.414-2.121 2.121zM20 11h3v2h-3zM1 11h3v2H1z"></path></svg>
-                        </button>
-                      </div>
-
-                          <div class="sidesearch">
-                              <form id="search" role="search" class="search">
-                                  <svg width="20" height="20" class="search-icon" viewbox="0 0 20 20"><path d="M14.386 14.386l4.0877 4.0877-4.0877-4.0877c-2.9418 2.9419-7.7115 2.9419-10.6533 0-2.9419-2.9418-2.9419-7.7115 0-10.6533 2.9418-2.9419 7.7115-2.9419 10.6533 0 2.9419 2.9418 2.9419 7.7115 0 10.6533z" stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                                  <input type="text" id="search-query" placeholder="Search" autocomplete="off">
-                              </form>
-                          </div>
-
-                      <div id="navbar">
-                      </div>
-
-                    </div>
+                    <a class="brand" href="../index.html">
+                      <img src="../logo.svg" alt="ACME" class="logomark">
+                      <span class="brand-title">ACME</span>
+                    </a>                    <button type="button" class="drawer-close" onclick="toggleMenu(false)" aria-label="Close navigation">
+                        <svg width="24" height="24" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+                    </button>
+                </div>
 
 
-                    <div class="sidebar-item-separator"></div>
-
-
-                        <div id="sidetoggle">
-                          <div id="sidetoc"></div>
-                        </div>
-
+                <div id="sidetoggle">
+                  <div id="sidetoc"></div>
                 </div>
 
                 <div class="footer">
@@ -125,18 +123,20 @@
                       </div>
                       <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
                     </div>
-                <div role="main" class="main-panel-content hide-when-search">
+                <div class="article-row hide-when-search">
+
+                    <div class="main-panel-content">
 
 
-                        <div class="subnav navbar navbar-default">
-                          <div class="container hide-when-search" id="breadcrumb">
-                            <ul class="breadcrumb">
-                              <li></li>
-                            </ul>
-                          </div>
-                        </div>
+                            <div class="subnav navbar navbar-default">
+                              <div class="container hide-when-search" id="breadcrumb">
+                                <ul class="breadcrumb">
+                                  <li></li>
+                                </ul>
+                              </div>
+                            </div>
 
-                    <article class="content wrap" id="_content" data-uid="">
+                        <article class="content wrap" id="_content" data-uid="">
 <h1 id="fallere-antiquam-thyrso-visceribus">Fallere antiquam thyrso visceribus</h1>
 
 <h2 id="si-mandate-videt">Si mandate videt</h2>
@@ -275,8 +275,19 @@ foliis, hoc est amicitiae et! Caput favorem, inimica in spinae hoc simul
 stantibus pependit opesque pericula avorum paene.</p>
 
 </article>
-              
+
+                    </div>
+
+                    <aside id="toc-rail" class="toc-rail" hidden>
+                        <nav aria-labelledby="toc-rail-title">
+                            <p id="toc-rail-title" class="toc-rail-title">In this article</p>
+                            <ul id="toc-rail-list"></ul>
+                        </nav>
+                    </aside>
+
                 </div>
+
+
             </main>
         </div>
 
